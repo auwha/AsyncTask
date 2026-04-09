@@ -1,5 +1,6 @@
 package com.example.myasynctask;
 
+import android.app.ProgressDialog;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
@@ -33,8 +34,9 @@ public class MainActivity extends AppCompatActivity {
         String imgSrc = "https://cdn-images.dzcdn.net/images/cover/871b86e043fa25a5e977477665bbca19/500x500-000000-80-0-0.jpg";
 
 
+        ProgressDialog dialog = new ProgressDialog(this);
 //        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.O) {
-            MyAsyncTask task = new MyAsyncTask(this, b.imageView);
+            MyAsyncTask task = new MyAsyncTask(dialog, findViewById(R.id.image_view));
             task.execute(imgSrc);
             Log.d(TAG, "onCreate: O");
 //        } else {

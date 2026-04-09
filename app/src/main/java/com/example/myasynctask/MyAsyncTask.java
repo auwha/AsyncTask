@@ -20,14 +20,12 @@ import java.net.URL;
 public class MyAsyncTask extends AsyncTask<String, String, Bitmap> {
 
 
-    private Context context;
     private ImageView imageView;
-
     ProgressDialog dialog;
     Bitmap image;
 
-    public MyAsyncTask(Context context, ImageView imageView) {
-        this.context = context;
+    public MyAsyncTask(ProgressDialog dialog, ImageView imageView) {
+        this.dialog = dialog;
         this.imageView = imageView;
     }
 
@@ -52,7 +50,6 @@ public class MyAsyncTask extends AsyncTask<String, String, Bitmap> {
         Log.d(TAG, "onPreExecute: ");
         super.onPreExecute();
 
-        dialog = new ProgressDialog(context);
         dialog.setProgressStyle(ProgressDialog.STYLE_SPINNER);
         dialog.show();
     }
